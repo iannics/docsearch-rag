@@ -4,20 +4,32 @@ A document archive with semantic search. Upload documents, search them by meanin
 questions that are answered with citations to the source passages. Embeddings and the answering
 model run locally.
 
-> Work in progress: the current version provides the service skeleton and the database.
+> Work in progress: the current version provides user accounts with JWT authentication.
 
 ## Stack
 
 - **API:** FastAPI, Python 3.12
 - **Database:** PostgreSQL 17 with the pgvector extension, SQLAlchemy 2.0, Alembic migrations
+- **Auth:** OAuth2 password flow, JWT (PyJWT, HS256), Argon2id password hashing (pwdlib)
 - **Tooling:** uv, Docker Compose, pytest
+
+## API
+
+| Method | Path             | Auth   | Description                                  |
+|--------|------------------|--------|----------------------------------------------|
+| GET    | `/health`        | –      | Service and database status                  |
+| POST   | `/auth/register` | –      | Create an account (`{email, password}`)      |
+| POST   | `/auth/login`    | –      | Form `username`/`password`, returns a JWT    |
+| GET    | `/auth/me`       | Bearer | Current user                                 |
+
+In the Swagger UI (`/docs`) use the **Authorize** button with your email and password.
 
 ## Getting started
 
 Requirements: [uv](https://docs.astral.sh/uv/) and Docker.
 
 ```bash
-cp .env.example .env        # then edit the values
+cp .env.example .env        # then edit the values (JWT_SECRET_KEY: openssl rand -hex 32)
 uv sync                     # install dependencies into .venv
 docker compose up -d --build
 curl localhost:8000/health  # {"status":"ok","db":"ok"}
@@ -41,7 +53,12 @@ uv run pytest
 app/
   config.py      settings loaded from the environment / .env
   db.py          engine, session factory, request-scoped session dependency
-  main.py        FastAPI application and routes
+  models.py      SQLAlchemy ORM models
+  schemas.py     Pydantic request/response models
+  security.py    password hashing, JWT creation and validation
+  deps.py        shared dependencies (current user)
+  routers/       HTTP endpoints grouped by feature
+  main.py        FastAPI application
 alembic/         database migrations
 docker/          container init scripts
 tests/           pytest suite
