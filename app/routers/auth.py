@@ -39,7 +39,7 @@ def register(data: UserCreate, db: DbSession) -> UserRead:
         # The unique constraint decides: no race between "check" and "insert".
         db.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, detail="Email already registered")
-    db.refresh(user)  # loads created_at, set by the database
+    # No refresh needed: on PostgreSQL the INSERT uses RETURNING to load id and created_at.
     return UserRead.model_validate(user)
 
 
