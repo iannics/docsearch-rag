@@ -26,3 +26,11 @@ class UserRead(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class DocumentRead(BaseModel):
+    id: int
+    filename: str
+    size_bytes: int
+    chunk_count: int
+    created_at: datetime

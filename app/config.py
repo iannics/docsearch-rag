@@ -22,6 +22,16 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
 
+    # Documents
+    max_upload_bytes: int = 10 * 1024 * 1024
+    chunk_size: int = 1000
+    chunk_overlap: int = 150
+
+    # Ollama, running natively on the host (Docker on macOS has no access to the Apple GPU).
+    ollama_base_url: str = "http://localhost:11434"
+    embedding_model: str = "bge-m3"
+    embedding_timeout_seconds: float = 120.0
+
 
 @lru_cache
 def get_settings() -> Settings:

@@ -15,12 +15,14 @@ dependencies = [
     "pwdlib[argon2]>=0.4.2",
     "python-multipart>=0.0.34",
     "email-validator>=2.4.0",
+    "httpx>=0.28",
+    "pypdf>=7.2.0",
+    "pgvector>=0.5.1",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=8.3",
-    "httpx>=0.28",
 ]
 
 [tool.uv]
