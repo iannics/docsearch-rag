@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     embedding_model: str = "bge-m3"
     embedding_timeout_seconds: float = 120.0
 
+    # Search: passages less similar than this (cosine similarity) are not returned.
+    min_similarity: float = Field(default=0.45, ge=-1.0, le=1.0)
+
 
 @lru_cache
 def get_settings() -> Settings:

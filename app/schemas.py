@@ -1,6 +1,14 @@
 from datetime import datetime
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+    StringConstraints,
+    field_validator,
+)
 
 
 class UserCreate(BaseModel):
@@ -34,3 +42,22 @@ class DocumentRead(BaseModel):
     size_bytes: int
     chunk_count: int
     created_at: datetime
+
+
+class SearchRequest(BaseModel):
+    query: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)
+    ]
+    top_k: int = Field(default=5, ge=1, le=50)
+
+
+class SearchResult(BaseModel):
+    document_id: int
+    filename: str
+    chunk_id: int
+    position: int
+    # Cosine similarity between query and passage: higher is closer.
+    score: float
+    text: str
+    start_offset: int
+    end_offset: int
