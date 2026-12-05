@@ -156,3 +156,7 @@ alembic/         database migrations
 docker/          container init scripts
 tests/           pytest suite
 ```
+
+## License
+
+[MIT](LICENSE)
