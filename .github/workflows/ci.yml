@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint and type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: ruff check
+        run: uv run --frozen ruff check
+      - name: ruff format
+        run: uv run --frozen ruff format --check
+      - name: ty
+        run: uv run --frozen ty check
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: docsearch
+          POSTGRES_PASSWORD: docsearch
+          # The suite uses `<db>_test`; the main database named in DATABASE_URL is never opened.
+          POSTGRES_DB: docsearch_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U docsearch -d docsearch_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://docsearch:docsearch@localhost:5432/docsearch
+      # Throwaway value for the test run only.
+      JWT_SECRET_KEY: ci-only-signing-key-not-used-anywhere-else
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: pytest
+        run: uv run --frozen pytest

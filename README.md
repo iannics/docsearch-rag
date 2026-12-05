@@ -1,5 +1,7 @@
 # docsearch-rag
 
+[![CI](https://github.com/iannics/docsearch-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/iannics/docsearch-rag/actions/workflows/ci.yml)
+
 A document archive with semantic search. Upload documents, search them by meaning, and ask
 questions that are answered with citations to the source passages. Embeddings and the answering
 model run locally: no document leaves the machine.
@@ -130,7 +132,8 @@ uv run pytest
 ```
 
 Static checks: [ruff](https://docs.astral.sh/ruff/) for linting and formatting,
-[ty](https://docs.astral.sh/ty/) for type checking.
+[ty](https://docs.astral.sh/ty/) for type checking. [GitHub Actions](.github/workflows/ci.yml)
+runs them and the tests, against a pgvector service container, on every push and pull request.
 
 ```bash
 uv run ruff check
