@@ -1,3 +1,5 @@
+from itertools import pairwise
+
 import pytest
 
 from app.services.chunking import TextChunk, chunk_text
@@ -48,7 +50,7 @@ def test_consecutive_chunks_overlap() -> None:
 
     chunks = chunk_text(text, size=100, overlap=30)
 
-    for previous, current in zip(chunks, chunks[1:]):
+    for previous, current in pairwise(chunks):
         assert current.start < previous.end  # they overlap...
         assert previous.end - current.start <= 30  # ...by at most `overlap`
         assert current.end > previous.end  # and every chunk adds new text
@@ -60,7 +62,7 @@ def test_no_overlap_when_disabled() -> None:
 
     chunks = chunk_text(text, size=100, overlap=0)
 
-    for previous, current in zip(chunks, chunks[1:]):
+    for previous, current in pairwise(chunks):
         assert current.start >= previous.end
 
 

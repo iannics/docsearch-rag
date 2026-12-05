@@ -50,9 +50,9 @@ def upload_document(
         raise HTTPException(
             status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
             detail=f"Supported file types: {', '.join(sorted(SUPPORTED_SUFFIXES))}",
-        )
+        ) from None
     except ExtractionError as exc:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc))
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)) from exc
 
     pieces = chunk_text(text, settings.chunk_size, settings.chunk_overlap)
     if not pieces:
@@ -61,7 +61,7 @@ def upload_document(
     try:
         vectors = embedder.embed([piece.text for piece in pieces])
     except EmbeddingError as exc:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc))
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
 
     document = Document(
         owner_id=user.id,

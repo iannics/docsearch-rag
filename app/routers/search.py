@@ -32,7 +32,7 @@ def search(
             db, embedder, user.id, request.query, request.top_k, settings.min_similarity
         )
     except EmbeddingError as exc:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc))
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     return [
         SearchResult(
             document_id=hit.document_id,

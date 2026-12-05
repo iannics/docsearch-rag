@@ -14,7 +14,7 @@ model run locally: no document leaves the machine.
 - **Search:** cosine distance with pgvector, HNSW index
 - **Answers:** [`qwen3:8b`](https://ollama.com/library/qwen3) served by the same Ollama,
   called over HTTP with httpx (no LLM framework)
-- **Tooling:** uv, Docker Compose, pytest
+- **Tooling:** uv, Docker Compose, pytest, ruff, ty
 
 ## API
 
@@ -127,6 +127,15 @@ a model.
 ```bash
 docker compose up -d db
 uv run pytest
+```
+
+Static checks: [ruff](https://docs.astral.sh/ruff/) for linting and formatting,
+[ty](https://docs.astral.sh/ty/) for type checking.
+
+```bash
+uv run ruff check
+uv run ruff format --check
+uv run ty check
 ```
 
 ## Project layout

@@ -17,6 +17,8 @@ app.include_router(ask.router)
 def health(db: DbSession) -> dict[str, str]:
     try:
         db.execute(text("SELECT 1"))
-    except SQLAlchemyError:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail="database unavailable")
+    except SQLAlchemyError as exc:
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE, detail="database unavailable"
+        ) from exc
     return {"status": "ok", "db": "ok"}

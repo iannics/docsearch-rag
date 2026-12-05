@@ -21,7 +21,7 @@ def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db: DbSessio
     try:
         user_id = int(decode_access_token(token))
     except (jwt.InvalidTokenError, ValueError):
-        raise credentials_error
+        raise credentials_error from None
 
     user = db.get(User, user_id)
     if user is None:  # valid token, but the user has been deleted

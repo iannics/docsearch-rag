@@ -43,14 +43,14 @@ def ask(
             settings.min_similarity,
         )
     except EmbeddingError as exc:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc))
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     if not hits:
         return AskResponse(answer=NO_PASSAGES_ANSWER, sources=[])
 
     try:
         answer = llm.generate(SYSTEM_PROMPT, build_prompt(request.question, hits))
     except LLMError as exc:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc))
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
 
     sources: list[Source] = []
     for number in cited_numbers(answer, len(hits)):

@@ -23,6 +23,8 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest>=8.3",
+    "ruff>=0.17.6",
+    "ty>=1.2.0",
 ]
 
 [tool.uv]
@@ -31,3 +33,14 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Defaults (pyflakes, pycodestyle errors) plus import order, common bugs and modern syntax.
+extend-select = ["I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+# The alembic/ migrations folder would otherwise make `alembic` look like local code.
+known-third-party = ["alembic"]
