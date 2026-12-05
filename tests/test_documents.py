@@ -48,9 +48,7 @@ def upload(client: TestClient, headers: dict[str, str], filename: str, content: 
     return client.post("/documents", headers=headers, files={"file": (filename, content)})
 
 
-def test_upload_text_stores_chunks_with_embeddings(
-    client: TestClient, db_session: Session
-) -> None:
+def test_upload_text_stores_chunks_with_embeddings(client: TestClient, db_session: Session) -> None:
     headers = user_headers(client)
 
     response = upload(client, headers, "notes.md", SAMPLE_TEXT.encode())
@@ -76,7 +74,9 @@ def test_upload_pdf_extracts_text(client: TestClient, db_session: Session) -> No
     response = upload(client, headers, "report.pdf", make_pdf("Hello from a PDF"))
 
     assert response.status_code == 201
-    chunk = db_session.scalars(select(Chunk).where(Chunk.document_id == response.json()["id"])).one()
+    chunk = db_session.scalars(
+        select(Chunk).where(Chunk.document_id == response.json()["id"])
+    ).one()
     assert "Hello from a PDF" in chunk.text
 
 

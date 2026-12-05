@@ -1,4 +1,5 @@
 """Extract plain text from uploaded files."""
+
 from io import BytesIO
 from pathlib import Path
 

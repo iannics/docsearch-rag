@@ -1,4 +1,5 @@
 """Text embeddings computed by a local Ollama server."""
+
 import math
 from functools import lru_cache
 from typing import Protocol

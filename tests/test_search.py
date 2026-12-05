@@ -110,9 +110,7 @@ def test_top_k_limits_results(client: TestClient, db_session: Session) -> None:
     assert [r["text"] for r in response.json()] == ["chunk 0", "chunk 1"]
 
 
-def test_results_below_min_similarity_are_dropped(
-    client: TestClient, db_session: Session
-) -> None:
+def test_results_below_min_similarity_are_dropped(client: TestClient, db_session: Session) -> None:
     set_min_similarity(0.5)
     headers = user_headers(client)
     add_document(

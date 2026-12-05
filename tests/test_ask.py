@@ -96,9 +96,7 @@ def test_prompt_holds_the_question_and_the_relevant_passages(
     assert prompt.endswith(f"Question: {QUERY}")
 
 
-def test_answer_without_citations_has_no_sources(
-    client: TestClient, db_session: Session
-) -> None:
+def test_answer_without_citations_has_no_sources(client: TestClient, db_session: Session) -> None:
     headers = user_headers(client)
     add_notes(client, db_session, headers)
     use_llm(FakeLLM("I don't know. [9]"))
@@ -131,9 +129,7 @@ def test_other_users_passages_are_not_used(client: TestClient, db_session: Sessi
     assert response.json() == {"answer": NO_PASSAGES_ANSWER, "sources": []}
 
 
-def test_model_unavailable_is_service_unavailable(
-    client: TestClient, db_session: Session
-) -> None:
+def test_model_unavailable_is_service_unavailable(client: TestClient, db_session: Session) -> None:
     class DownLLM:
         def generate(self, system: str, prompt: str) -> str:
             raise LLMError("Ollama unreachable")

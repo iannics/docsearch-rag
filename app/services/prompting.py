@@ -1,4 +1,5 @@
 """Prompt for answering a question from retrieved passages, and parsing of its citations."""
+
 import re
 from collections.abc import Sequence
 

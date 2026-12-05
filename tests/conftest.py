@@ -40,9 +40,7 @@ class UnexpectedLLM:
 def engine() -> Iterator[Engine]:
     """Engine on the `<db>_test` database, migrated to the latest revision once per run."""
     url = make_url(get_settings().database_url)
-    test_url = url.set(database=f"{url.database}_test").render_as_string(
-        hide_password=False
-    )
+    test_url = url.set(database=f"{url.database}_test").render_as_string(hide_password=False)
 
     alembic_cfg = Config("alembic.ini")
     alembic_cfg.attributes["database_url"] = test_url

@@ -7,6 +7,7 @@ starts with the last pieces of the previous one, up to `overlap` characters.
 
 Every chunk keeps its character offsets in the original text, so `text[start:end] == chunk.text`.
 """
+
 from dataclasses import dataclass
 
 # From coarsest to finest. "" means "cut anywhere": the last resort for very long words.

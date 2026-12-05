@@ -1,4 +1,5 @@
 """Chat completion with a model served by a local Ollama (POST /api/chat)."""
+
 import httpx
 
 from app.config import Settings

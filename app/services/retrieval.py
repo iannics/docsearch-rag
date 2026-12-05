@@ -1,4 +1,5 @@
 """Find the chunks of a user's documents that are closest in meaning to a query."""
+
 from dataclasses import dataclass
 
 from sqlalchemy import select, text
