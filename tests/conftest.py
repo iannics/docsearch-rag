@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from alembic import command
 from app.config import get_settings
 from app.db import get_db
+from app.llm import get_llm
 from app.main import app
 from app.services.embeddings import EMBEDDING_DIM, get_embedder
 
@@ -26,6 +27,13 @@ class FakeEmbedder:
         vector = [0.0] * EMBEDDING_DIM
         vector[index] = 1.0
         return vector
+
+
+class UnexpectedLLM:
+    """Default in tests: fails loudly instead of reaching a real model."""
+
+    def generate(self, system: str, prompt: str) -> str:
+        raise AssertionError("unexpected LLM call: override get_llm in this test")
 
 
 @pytest.fixture(scope="session")
@@ -61,9 +69,10 @@ def db_session(engine: Engine) -> Iterator[Session]:
 
 @pytest.fixture
 def client(db_session: Session) -> Iterator[TestClient]:
-    """HTTP client using the test session and the fake embedder."""
+    """HTTP client using the test session, the fake embedder and no language model."""
     app.dependency_overrides[get_db] = lambda: db_session
     app.dependency_overrides[get_embedder] = FakeEmbedder
+    app.dependency_overrides[get_llm] = UnexpectedLLM
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()

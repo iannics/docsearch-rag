@@ -1,4 +1,5 @@
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -34,6 +35,17 @@ class Settings(BaseSettings):
 
     # Search: passages less similar than this (cosine similarity) are not returned.
     min_similarity: float = Field(default=0.45, ge=-1.0, le=1.0)
+
+    # Question answering. Only providers registered in app/llm/__init__.py are accepted.
+    llm_provider: Literal["ollama"] = "ollama"
+    llm_model: str = "qwen3:8b"
+    # Generous: the first request after a restart also loads the model into memory.
+    llm_timeout_seconds: float = 300.0
+    # Context window in tokens. Ollama truncates a longer prompt without reporting an error,
+    # so it is set explicitly: ask_top_k passages of ~1000 characters fit with room to spare.
+    llm_context_tokens: int = 8192
+    # Passages given to the model as context for each question.
+    ask_top_k: int = Field(default=5, ge=1, le=20)
 
 
 @lru_cache

@@ -61,3 +61,20 @@ class SearchResult(BaseModel):
     text: str
     start_offset: int
     end_offset: int
+
+
+class AskRequest(BaseModel):
+    question: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)
+    ]
+
+
+class Source(SearchResult):
+    # The number the answer uses to cite this passage, e.g. 2 for "[2]".
+    citation: int
+
+
+class AskResponse(BaseModel):
+    answer: str
+    # Only the passages the answer cites, in order of first citation.
+    sources: list[Source]

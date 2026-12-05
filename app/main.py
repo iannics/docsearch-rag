@@ -4,12 +4,13 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.config import get_settings
 from app.db import DbSession
-from app.routers import auth, documents, search
+from app.routers import ask, auth, documents, search
 
 app = FastAPI(title=get_settings().app_name)
 app.include_router(auth.router)
 app.include_router(documents.router)
 app.include_router(search.router)
+app.include_router(ask.router)
 
 
 @app.get("/health")
